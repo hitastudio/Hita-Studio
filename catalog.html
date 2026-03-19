@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog | HitaStudio</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo" style="text-decoration: none;">Hita<span>Studio</span></a>
+        <div class="nav-links">
+            <a href="cart.html" class="cart-icon" title="Lihat Keranjang">
+                <i class="fas fa-shopping-cart"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header & Search -->
+    <header class="catalog-header">
+        <h1>Eksplorasi Katalog</h1>
+        <p>Temukan script dan asset terbaik untuk game Roblox kamu.</p>
+        
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Cari script, map, atau UI pack...">
+            <button class="btn-search">Cari</button>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active">Semua</button>
+            <button class="filter-btn">Script</button>
+            <button class="filter-btn">Model 3D</button>
+            <button class="filter-btn">Map</button>
+            <button class="filter-btn text-blue-400 border-blue-500">Free Assets</button>
+        </div>
+    </header>
+
+    <!-- KONTINER PRODUK KOSONG (Wadah untuk data JSON) -->
+    <main class="catalog-container" id="product-list">
+        <!-- Nanti JavaScript (dari file script.js) akan otomatis mencetak kartu produk di sini -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 HitaStudio Dev - Bangun Game Impianmu</p>
+    </footer>
+
+    <!-- SCRIPT EKSTERNAL -->
+    <!-- Baris ini yang menghubungkan HTML dengan file script.js kamu -->
+    <script src="assets/script.js"></script>
+    
+</body>
+</html>

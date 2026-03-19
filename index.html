@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HitaStudio | Main Menu</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Hita<span>Studio</span></div>
+        <div class="nav-links">
+            <a href="cart.html" class="cart-icon" title="Lihat Keranjang">
+                <i class="fas fa-shopping-cart"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Mau cari apa hari ini?</h1>
+        <p>Pilih kategori layanan untuk memulai pengembangan game kamu.</p>
+    </header>
+
+    <!-- Main Menu Cards -->
+    <main class="menu-container">
+        
+        <!-- Pilihan 1: Cari Asset / Script -->
+        <div class="menu-card">
+            <div class="icon-box"><i class="fas fa-code"></i></div>
+            <h2>Cari Asset / Script</h2>
+            <p>Temukan berbagai macam Asset dan Script Roblox yang siap pakai. Tersedia pilihan gratis dan berbayar!</p>
+            <a href="catalog.html" class="btn-action btn-primary">
+                Buka Katalog <i class="fas fa-arrow-right icon-hover"></i>
+            </a>
+        </div>
+
+        <!-- Pilihan 2: Fix / Custom Map & Script -->
+        <div class="menu-card">
+            <div class="icon-box"><i class="fas fa-tools"></i></div>
+            <h2>Fix / Custom Map & Script</h2>
+            <p>Ada bug di game kamu? Atau butuh map dan script yang dibuat khusus sesuai idemu? Kami siap membantu pengerjaannya.</p>
+            <!-- Ikon WA dihapus, diganti jadi button yang memanggil script openModal() -->
+            <button onclick="openModal()" class="btn-action btn-secondary" style="cursor: pointer;">
+                Hubungi Developer <i class="fas fa-arrow-right icon-hover"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 HitaStudio Dev - Bangun Game Impianmu</p>
+    </footer>
+
+    <!-- MODAL POPUP (Akan tersembunyi sampai dipanggil) -->
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pilih Platform Chat</h3>
+                <button onclick="closeModal()" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="modal-text">Lewat mana kamu ingin menghubungi tim HitaStudio?</p>
+            <div class="modal-buttons">
+                <!-- Link WhatsApp -->
+                <a href="https://wa.me/6282114325603?text=Halo%20HitaStudio,%20saya%20mau%20pesan%20custom!" target="_blank" class="btn-modal btn-wa">
+                    <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i> WhatsApp
+                </a>
+                <!-- Link Discord -->
+                <a href="https://discord.com/users/1387401205285654653" target="_blank" class="btn-modal btn-discord">
+                    <i class="fab fa-discord" style="font-size: 1.5rem;"></i> Discord
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Javascript untuk Popup -->
+    <script>
+        function openModal() {
+            document.getElementById('contactModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('active');
+        }
+
+        // Kalau user klik di luar kotak popup, popup akan otomatis tertutup
+        window.onclick = function(event) {
+            var modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>

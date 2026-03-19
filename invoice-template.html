@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice | HitaStudio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           Desain Khusus Invoice (Light Mode & Clean)
+           ========================================= */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9; /* Latar abu-abu terang untuk luar kertas */
+            color: #1e293b;
+            padding: 2rem;
+            margin: 0;
+        }
+
+        /* "Kertas" Invoice */
+        .invoice-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header (Logo & Tulisan Invoice) */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #3b82f6; /* Biru HitaStudio */
+        }
+
+        .invoice-title {
+            text-align: right;
+        }
+
+        .invoice-title h1 {
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+            color: #3b82f6;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .invoice-title p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Info Pelanggan & Info Tagihan */
+        .billing-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .info-section h3 {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-section p {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .info-section .light-text {
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        /* Tabel Produk */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            text-align: left;
+            padding: 1rem;
+            font-size: 0.9rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        /* Area Total Harga */
+        .total-section {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 3rem;
+        }
+
+        .total-box {
+            width: 300px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            color: #64748b;
+        }
+
+        .total-row.grand-total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer / Info Pembayaran */
+        .footer-note {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .footer-note h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-box" id="invoice-content">
+        
+        <div class="header">
+            <div class="logo">Hita<span>Studio</span></div>
+            <div class="invoice-title">
+                <h1>INVOICE</h1>
+                <p>#INV-20260319-001</p>
+                <p>Tanggal: 19 Mar 2026</p>
+            </div>
+        </div>
+
+        <div class="billing-info">
+            <div class="info-section">
+                <h3>Ditagihkan Kepada:</h3>
+                <p>Pelanggan HitaStudio</p>
+                <p class="light-text">Pemesanan via Discord / WA</p>
+            </div>
+            <div class="info-section text-right">
+                <h3>Dibayarkan Kepada:</h3>
+                <p>Tim Developer HitaStudio</p>
+                <p class="light-text">Layanan Custom Map & Script Roblox</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Deskripsi Produk</th>
+                    <th class="text-right">Kategori</th>
+                    <th class="text-right">Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="item-name">Advanced Inventory UI</span>
+                        <span class="item-desc">Sistem inventory drag-and-drop lengkap dengan animasi.</span>
+                    </td>
+                    <td class="text-right">Script</td>
+                    <td class="text-right">Rp 50.000</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="item-name">Sci-Fi Weapon Pack</span>
+                        <span class="item-desc">Kumpulan 5 model senjata fiksi ilmiah.</span>
+                    </td>
+                    <td class="text-right">Model 3D</td>
+                    <td class="text-right">Rp 35.000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total-section">
+            <div class="total-box">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span>Rp 85.000</span>
+                </div>
+                <div class="total-row">
+                    <span>Diskon:</span>
+                    <span>Rp 0</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Total Tagihan:</span>
+                    <span style="color: #3b82f6;">Rp 85.000</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <h4>Instruksi Pembayaran</h4>
+            <p>Terima kasih telah berbelanja di HitaStudio! Silakan kirimkan file PDF ini ke Discord atau WhatsApp kami untuk melanjutkan proses pembayaran (Dana / Gopay / BCA). File asset akan dikirimkan segera setelah pembayaran dikonfirmasi.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

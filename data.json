@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "kategori": "Script",
+        "tipe": "Gratis",
+        "judul": "No Player Collision",
+        "deskripsi": "Script untuk agar tidak ada tabrakan antar pemain.",
+        "harga": "Gratis",
+        "ikon": "assets/Script/No Player Collision/image.gif",
+        "link": "assets/Script/No Player Collision/No Player Collision.rbxmx"
+    },
+    {
+        "id": 2,
+        "kategori": "Script",
+        "tipe": "Gratis",
+        "judul": "Loading Screen",
+        "deskripsi": "Script Loading Screen untuk menahan layar player di awal sampai seluruh aset map dimuat",
+        "harga": "Gratis",
+        "ikon": "assets/Script/Loading Screen/image.gif",
+        "link": "assets/Script/Loading Screen/Loading Screen.rbxmx"
+    },
+    {
+        "id": 3,
+        "kategori": "Model 3D",
+        "tipe": "Premium",
+        "judul": "Sci-Fi Weapon Pack",
+        "deskripsi": "Kumpulan 5 model senjata fiksi ilmiah lengkap dengan efek partikel tembakan.",
+        "harga": "Rp 35.000",
+        "ikon": "fa-cube",
+        "link": "https://wa.me/628123456789?text=Halo%20saya%20mau%20beli%20Sci-Fi%20Weapon"
+    }
+]

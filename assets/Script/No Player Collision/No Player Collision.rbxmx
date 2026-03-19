@@ -1,0 +1,74 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<Meta name="ExplicitAutoJoints">true</Meta>
+	<External>null</External>
+	<External>nil</External>
+	<Item class="Folder" referent="RBXE747878F2B084F34B6E7E6506FDF4D02">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<string name="Name">ServerScriptService</string>
+			<int64 name="SourceAssetId">-1</int64>
+			<BinaryString name="Tags"></BinaryString>
+		</Properties>
+		<Item class="Script" referent="RBX0B5153703D614F8FACC280BCA1FAE950">
+			<Properties>
+				<ProtectedString name="Source"><![CDATA[-----------------------------------------
+-- Created by: Hita Studio
+-- TikTok: hita_aja
+-----------------------------------------
+
+local PhysicsService = game:GetService("PhysicsService")
+local Players = game:GetService("Players")
+
+local PLAYER_COLLISION_GROUP = "Players_NoCollide"
+
+pcall(function()
+	PhysicsService:RegisterCollisionGroup(PLAYER_COLLISION_GROUP)
+end)
+
+PhysicsService:CollisionGroupSetCollidable(PLAYER_COLLISION_GROUP, PLAYER_COLLISION_GROUP, false)
+
+local function applyCollisionGroup(instance: Instance)
+	if instance:IsA("BasePart") then
+		instance.CollisionGroup = PLAYER_COLLISION_GROUP
+	end
+end
+
+local function onCharacterAdded(character: Model)
+	for _, child in character:GetDescendants() do
+		applyCollisionGroup(child)
+	end
+
+	character.DescendantAdded:Connect(applyCollisionGroup)
+end
+
+local function onPlayerAdded(player: Player)
+	if player.Character then
+		onCharacterAdded(player.Character)
+	end
+
+	player.CharacterAdded:Connect(onCharacterAdded)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+
+for _, player in Players:GetPlayers() do
+	onPlayerAdded(player)
+end
+
+]]></ProtectedString>
+				<bool name="Disabled">false</bool>
+				<Content name="LinkedSource"><null></null></Content>
+				<token name="RunContext">0</token>
+				<string name="ScriptGuid">{EE6A76FB-DB63-44CE-9C53-8EA5FB16137B}</string>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<string name="Name">No Player Collision</string>
+				<int64 name="SourceAssetId">-1</int64>
+				<BinaryString name="Tags"></BinaryString>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>
